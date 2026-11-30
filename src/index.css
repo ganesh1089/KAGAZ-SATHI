@@ -1,0 +1,421 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-sans: "DM Sans", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color-scheme: light;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  body {
+    background: linear-gradient(150deg, #F4F8FB 0%, #EDF4FA 50%, #E6F0FA 100%);
+    color: #0F172A;
+    min-height: 100vh;
+  }
+}
+
+/* Frosted White 3D Glassmorphism Card */
+.glass-card-3d {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.94);
+  box-shadow:
+    0 20px 40px -15px rgba(15, 23, 42, 0.08),
+    0 4px 12px -2px rgba(15, 23, 42, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.glass-navbar {
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(226, 232, 240, 0.85);
+  box-shadow: 0 8px 28px -12px rgba(15, 23, 42, 0.08);
+}
+
+.glass-bottom-bar {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-top: 1px solid rgba(226, 232, 240, 0.9);
+  box-shadow: 0 -10px 30px -12px rgba(15, 23, 42, 0.08);
+}
+
+/* 3D Perspective & Smooth Hover Tilt / Lift */
+.perspective-stage {
+  perspective: 1000px;
+}
+
+.card-3d-tilt {
+  transform-style: preserve-3d;
+  transition:
+    transform 190ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 190ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms ease;
+}
+
+.card-3d-tilt:hover:not(:disabled) {
+  transform: translateY(-4px) scale(1.01);
+  box-shadow:
+    0 24px 44px -14px rgba(15, 23, 42, 0.13),
+    0 6px 16px -4px rgba(13, 148, 136, 0.09);
+}
+
+.card-3d-tilt:active:not(:disabled) {
+  transform: translateY(-1px) scale(0.995);
+}
+
+/* Tactile 3D Raised Pill Buttons with Active Press Physics */
+.btn-3d-teal {
+  background: linear-gradient(180deg, #14B8A6 0%, #0D9488 100%);
+  color: #FFFFFF;
+  box-shadow:
+    0 6px 16px -4px rgba(13, 148, 136, 0.42),
+    0 3px 0 0 #0F766E,
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 140ms ease, filter 140ms ease;
+}
+
+.btn-3d-teal:hover:not(:disabled) {
+  filter: brightness(1.04);
+  transform: translateY(-1.5px);
+  box-shadow:
+    0 10px 22px -5px rgba(13, 148, 136, 0.48),
+    0 4px 0 0 #0F766E,
+    inset 0 1px 0 rgba(255, 255, 255, 0.34);
+}
+
+.btn-3d-teal:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow:
+    0 2px 6px -2px rgba(13, 148, 136, 0.35),
+    0 1px 0 0 #0F766E;
+}
+
+.btn-3d-blue {
+  background: linear-gradient(180deg, #3B82F6 0%, #2563EB 100%);
+  color: #FFFFFF;
+  box-shadow:
+    0 6px 16px -4px rgba(37, 99, 235, 0.42),
+    0 3px 0 0 #1D4ED8,
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 140ms ease, filter 140ms ease;
+}
+
+.btn-3d-blue:hover:not(:disabled) {
+  filter: brightness(1.05);
+  transform: translateY(-1.5px);
+}
+
+.btn-3d-blue:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 0 #1D4ED8;
+}
+
+.btn-3d-emerald {
+  background: linear-gradient(180deg, #10B981 0%, #059669 100%);
+  color: #FFFFFF;
+  box-shadow:
+    0 6px 16px -4px rgba(16, 185, 129, 0.42),
+    0 3px 0 0 #047857,
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 140ms ease, filter 140ms ease;
+}
+
+.btn-3d-emerald:hover:not(:disabled) {
+  filter: brightness(1.05);
+  transform: translateY(-1.5px);
+}
+
+.btn-3d-emerald:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 0 #047857;
+}
+
+.btn-3d-red {
+  background: linear-gradient(180deg, #F87171 0%, #EF4444 45%, #DC2626 100%);
+  color: #FFFFFF;
+  box-shadow:
+    0 8px 20px -4px rgba(239, 68, 68, 0.45),
+    0 3px 0 0 #B91C1C,
+    inset 0 1px 0 rgba(255, 255, 255, 0.32);
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 140ms ease, filter 140ms ease;
+}
+
+.btn-3d-red:hover:not(:disabled) {
+  filter: brightness(1.05);
+  transform: translateY(-1.5px);
+}
+
+.btn-3d-red:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 0 #B91C1C;
+}
+
+.btn-3d-amber {
+  background: linear-gradient(180deg, #FBBF24 0%, #F59E0B 100%);
+  color: #0F172A;
+  box-shadow:
+    0 6px 16px -4px rgba(245, 158, 11, 0.42),
+    0 3px 0 0 #D97706,
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 140ms ease, filter 140ms ease;
+}
+
+.btn-3d-amber:hover:not(:disabled) {
+  filter: brightness(1.03);
+  transform: translateY(-1.5px);
+}
+
+.btn-3d-amber:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 0 #D97706;
+}
+
+.btn-3d-white {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+  color: #0F172A;
+  border: 1px solid #CBD5E1;
+  box-shadow:
+    0 4px 10px -3px rgba(15, 23, 42, 0.08),
+    0 2px 0 0 #CBD5E1;
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 140ms ease, border-color 140ms ease;
+}
+
+.btn-3d-white:hover:not(:disabled) {
+  border-color: #94A3B8;
+  transform: translateY(-1px);
+  box-shadow:
+    0 8px 16px -4px rgba(15, 23, 42, 0.1),
+    0 3px 0 0 #CBD5E1;
+}
+
+.btn-3d-white:active:not(:disabled) {
+  transform: translateY(1.5px);
+  box-shadow: 0 1px 0 0 #CBD5E1;
+}
+
+/* 3D Floating Hero Medical Shield Levitation */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(1.5deg);
+  }
+}
+
+.animate-float-shield {
+  animation: float 3.4s ease-in-out infinite;
+}
+
+/* Animated Laser Scan Line Sweeping Over Viewfinder / Image */
+@keyframes laserSweep {
+  0% {
+    transform: translateY(0%);
+    opacity: 0.92;
+  }
+  50% {
+    transform: translateY(calc(100% - 4px));
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0%);
+    opacity: 0.92;
+  }
+}
+
+.animate-laser-sweep {
+  animation: laserSweep 2.1s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Soft Coral Red Halo Ring Pulse on Top-Right Emergency SOS Button */
+@keyframes sosHaloPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  70% {
+    transform: scale(1.12);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.12);
+    opacity: 0;
+  }
+}
+
+.animate-sos-halo {
+  animation: sosHaloPulse 2.1s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+/* Staggered Fade-In-Up Entry Animations for Result Cards */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.stagger-1 {
+  animation-delay: 50ms;
+}
+
+.stagger-2 {
+  animation-delay: 110ms;
+}
+
+.stagger-3 {
+  animation-delay: 170ms;
+}
+
+.stagger-4 {
+  animation-delay: 230ms;
+}
+
+/* Compositor-only audio equalizer wave animation */
+@keyframes audioWave {
+  0%, 100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.audio-wave-bar,
+.animate-voice-bar {
+  transform-origin: center bottom;
+  animation: audioWave 0.78s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+/* Pulsing red ring for DANGEROUS verdict banner */
+@keyframes dangerAlertPulse {
+  0%, 100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+.animate-danger-ring {
+  animation: dangerAlertPulse 1.8s ease-in-out infinite;
+}
+
+/* Animated ECG Heartbeat Trace & Lub-Dub Heart Pulse */
+@keyframes ecgTrace {
+  0% {
+    stroke-dashoffset: 320;
+    opacity: 0.35;
+  }
+  15% {
+    opacity: 1;
+  }
+  80% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: -320;
+    opacity: 0.25;
+  }
+}
+
+.animate-ecg-trace {
+  stroke-dasharray: 320;
+  stroke-dashoffset: 320;
+  animation: ecgTrace 2.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes lubDub {
+  0%, 100% {
+    transform: scale(1);
+  }
+  14% {
+    transform: scale(1.2);
+  }
+  26% {
+    transform: scale(0.98);
+  }
+  38% {
+    transform: scale(1.14);
+  }
+  54% {
+    transform: scale(1);
+  }
+}
+
+.animate-lub-dub {
+  transform-origin: center;
+  animation: lubDub 1.4s ease-in-out infinite;
+}
+
+@keyframes heartRipple {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.5;
+  }
+  70% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+
+.animate-heart-ripple {
+  animation: heartRipple 1.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-shield,
+  .animate-laser-sweep,
+  .animate-sos-halo,
+  .animate-fade-in-up,
+  .audio-wave-bar,
+  .animate-voice-bar,
+  .animate-danger-ring,
+  .animate-ecg-trace,
+  .animate-lub-dub,
+  .animate-heart-ripple {
+    animation: none;
+  }
+  .animate-ecg-trace {
+    stroke-dashoffset: 0;
+  }
+  .card-3d-tilt:hover:not(:disabled),
+  .btn-3d-teal:hover:not(:disabled),
+  .btn-3d-blue:hover:not(:disabled),
+  .btn-3d-emerald:hover:not(:disabled),
+  .btn-3d-red:hover:not(:disabled),
+  .btn-3d-amber:hover:not(:disabled),
+  .btn-3d-white:hover:not(:disabled) {
+    transform: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}

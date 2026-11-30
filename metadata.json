@@ -1,0 +1,6 @@
+{
+  "name": "Kagaz-Sathi",
+  "description": "AI real-life document, medicine, and legal guard for Indian families with multimodal vision analysis and voice readout.",
+  "requestFramePermissions": ["camera", "microphone", "geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
